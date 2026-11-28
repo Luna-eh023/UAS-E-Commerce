@@ -8,7 +8,6 @@ import {
   initializeApp,
 } from "firebase-admin/app";
 
-import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 
 function getAdminApp() {
@@ -34,10 +33,6 @@ function getAdminApp() {
       privateKey: privateKey.replace(/\\n/g, "\n"),
     }),
   });
-}
-
-export function getAdminAuth() {
-  return getAuth(getAdminApp());
 }
 
 export function getAdminDb() {
