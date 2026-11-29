@@ -5,10 +5,22 @@ import { updateProfile } from "firebase/auth";
 import Link from "next/link";
 
 import { useAuth } from "@/components/AuthProvider";
+import VoucherTab from "@/components/akun/VoucherTab";
+import BonusCoinTab from "@/components/akun/BonusCoinTab";
 import { getUserProfile, saveUserProfile } from "@/lib/profile";
+
+type AkunTab = "profil" | "voucher" | "bonus";
+
+const TABS: { key: AkunTab; label: string }[] = [
+  { key: "profil", label: "Profil" },
+  { key: "voucher", label: "Voucher" },
+  { key: "bonus", label: "Bonus Coin" },
+];
 
 export default function AkunPage() {
   const { user, loading } = useAuth();
+
+  const [tab, setTab] = useState<AkunTab>("profil");
 
   const [displayName, setDisplayName] = useState("");
   const [phone, setPhone] = useState("");
@@ -127,6 +139,28 @@ export default function AkunPage() {
             </p>
           </div>
 
+          <ul className="nav nav-tabs mb-4" role="tablist">
+            {TABS.map((t) => (
+              <li key={t.key} className="nav-item" role="presentation">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === t.key}
+                  className={`nav-link ${tab === t.key ? "active" : ""}`}
+                  onClick={() => setTab(t.key)}
+                >
+                  {t.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          {tab === "voucher" && <VoucherTab uid={user.uid} />}
+
+          {tab === "bonus" && <BonusCoinTab uid={user.uid} />}
+
+          {tab === "profil" && (
+          <>
           <div className="card shadow-sm border-0 mb-4">
             <div className="card-body p-4">
               <div className="d-flex align-items-center gap-3">
@@ -270,6 +304,8 @@ export default function AkunPage() {
               </form>
             </div>
           </div>
+          </>
+          )}
         </div>
       </div>
     </main>
