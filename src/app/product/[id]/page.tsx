@@ -7,6 +7,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { PRODUCTS, type Product } from "@/lib/products";
+import { storeSlug } from "@/lib/stores";
 import { useCart } from "@/components/CartContext";
 import { useAuth } from "@/components/AuthProvider";
 import { useWishlist } from "@/components/WishlistContext";
@@ -191,9 +192,18 @@ export default function ProductDetailPage() {
                 Nama Toko
               </h5>
 
-              <p className="mb-0">
-                {product.storeName}
-              </p>
+              <div className="d-flex align-items-center flex-wrap gap-3">
+                <p className="mb-0">
+                  {product.storeName}
+                </p>
+
+                <Link
+                  href={`/storeinfo?store=${storeSlug(product.storeName)}`}
+                  className="btn btn-outline-success btn-sm text-nowrap"
+                >
+                  Kunjungi Toko →
+                </Link>
+              </div>
             </div>
 
             <hr />
